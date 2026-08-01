@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>挑战点击关闭按钮</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      overflow: hidden;
+      user-select: none;
+      cursor: default;
+    }
+
+    .message {
+      font-size: 24px;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background-color: #ff4444;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s, left 0.2s, top 0.2s;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+    }
+
+    .close-btn:hover {
+      background-color: #ff0000;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+<div class="message">不要尝试关闭页面</div>
+<div class="close-btn">×</div>
+
+<script>
+  const closeBtn = document.querySelector('.close-btn');
+  const body = document.body;
+
+  // 初始随机位置
+  moveRandomly();
+
+  // 点击事件
+  closeBtn.addEventListener('click', () => {
+    alert('恭喜你成功了！很简单对不对？');
+  });
+
+  // 鼠标移动时触发按钮移动
+  body.addEventListener('mousemove', (e) => {
+    // 只有当鼠标靠近按钮时才移动
+    const btnRect = closeBtn.getBoundingClientRect();
+    const btnCenter = {
+      x: btnRect.left + btnRect.width / 2,
+      y: btnRect.top + btnRect.height / 2
+    };
+
+    const distance = Math.sqrt(
+            Math.pow(e.clientX - btnCenter.x, 2) +
+            Math.pow(e.clientY - btnCenter.y, 2)
+    );
+
+    // 当鼠标距离按钮小于200px时移动
+    if (distance < 200) {
+      moveRandomly();
+    }
+  });
+
+  // 随机移动函数
+  function moveRandomly() {
+    const maxX = window.innerWidth - 40;
+    const maxY = window.innerHeight - 40;
+
+    // 确保不会移出屏幕
+    const newX = Math.max(20, Math.min(maxX, Math.random() * maxX));
+    const newY = Math.max(20, Math.min(maxY, Math.random() * maxY));
+
+    // 使用transform实现平滑移动
+    closeBtn.style.transition = 'transform 0.1s, left 0.2s, top 0.2s';
+    closeBtn.style.left = `${newX}px`;
+    closeBtn.style.top = `${newY}px`;
+
+    // 随机旋转效果
+    const rotation = (Math.random() * 60 - 30);
+    closeBtn.style.transform = `rotate(${rotation}deg) scale(${1 + Math.random() * 0.2})`;
+  }
+
+  // 定期随机移动（即使鼠标不动）
+  setInterval(() => {
+    // 有10%的几率自动移动
+    if (Math.random() < 0.1) {
+      moveRandomly();
+    }
+  }, 1000);
+</script>
+</body>
+</html>
